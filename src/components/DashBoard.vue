@@ -1,7 +1,7 @@
 <template>
   <div style="padding: 20px;">
     <h1 style="text-align: center;">Book</h1>
- 
+
 
     <!-- Buttons to toggle views -->
     <button @click="showForm = true" style="margin-right: 10px;">Create Button</button>
@@ -10,7 +10,7 @@
     <!-- Create Form -->
     <div v-if="showForm" style="margin-top: 20px;">
       <form @submit.prevent="registerAnswer"
-            style="border: 1px solid #ccc; border-radius: 8px; padding: 30px; max-width: 400px; background: #f9f9f9;">
+        style="border: 1px solid #ccc; border-radius: 8px; padding: 30px; max-width: 400px; background: #f9f9f9;">
         <label>
           Title:
           <input type="text" v-model="bookCreat.title" required />
@@ -36,7 +36,7 @@
           <input type="text" v-model="bookCreat.price" required />
         </label><br /><br />
 
-        <button type="submit"  @click="updateBook">Submit</button>
+        <button type="submit" @click="updateBook">Submit</button>
       </form>
     </div>
 
@@ -53,6 +53,9 @@
             <th>Price</th>
             <th>Edit</th>
             <th>Delete</th>
+            <th> Selected item
+              <button @click="deleteSelectedItem">Delete Selected Item</button>
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -63,11 +66,12 @@
             <td>{{ book.page }}</td>
             <td>{{ book.language }}</td>
             <td>{{ book.price }}</td>
-            <td> <button  @click="openEditForm(book)"><i class="fa fa-edit"></i></button> 
+            <td> <button @click="openEditForm(book)"><i class="fa fa-edit"></i></button>
             </td>
             <td>
-            <i class="fa fa-trash"></i>
+             <button @click="deleteBook(book)"> <i class="fa fa-trash"></i></button>
             </td>
+            <td><input  :value="book.id" v-model="selectedIds" type="checkbox"/></td>
           </tr>
         </tbody>
       </table>
@@ -89,8 +93,9 @@ export default {
         price: '',
       },
       books: [],
+      selectedIds:[],
       showForm: true,
-      selectedBook:null
+      selectedBook: null
     };
   },
   methods: {
@@ -98,7 +103,7 @@ export default {
       axios.post('http://localhost:9596/save', this.bookCreat)        //save book
         .then(response => {
           if (response.data) {
-           // alert('Book saved successfully!');
+            // alert('Book saved successfully!');
             this.bookCreat = {
               title: '',
               author: '',
@@ -128,58 +133,86 @@ export default {
       this.fetchBooks();
     },
     openEditForm(book) {
-    console.log("edit data:", book); // check what data you get
-
-    if (!book || !book.id) {
-      console.error("Book ID not found!");
-      return;
-    }
-
-    this.showForm = true;
-    this.selectedBook = book;
-    axios.get(`http://localhost:9596/book/${book.id}`)       //get book by id 
-      .then(response => {
-    const data = response.data;
-        console.log("response",response.data)
-        this.bookCreat = {
-                id:data.id,
-                title: data.title,
-                author: data.author,
-                page: data.page,
-                language: data.language,
-                price: data.price
-              };
-      })
-    .catch(error => {
-      console.error("Failed to fetch book:", error.response?.data || error.message);
-    });
-  },
-  updateBook(){
-    console.log("Update function called"); 
-    let updated = this.bookCreat;
-
-  if (!updated.id) {
-    console.error("No ID found for update");
-    return;
-  }
-  axios.put(`http://localhost:9596/update/${updated.id}`, updated)
-    .then(response => {
-      if (response.data === "success") {
-        alert("Book updated successfully");
-        this.showForm = false;
-      // Reset form
-        this.bookCreat = {
-          title: '',
-          author: '',
-          page: '',
-          language: '',
-          price: ''
-        };
-        this.showForm = false;
+      if (!book || !book.id) {
+        console.error("Book ID not found!");
+        return;
       }
-            })
-  
-  } 
+
+      this.showForm = true;
+      this.selectedBook = book;
+      axios.get(`http://localhost:9596/book/${book.id}`)       //get book by id 
+        .then(response => {
+          const data = response.data;
+          console.log("response", response.data)
+          this.bookCreat = {
+            id: data.id,
+            title: data.title,
+            author: data.author,
+            page: data.page,
+            language: data.language,
+            price: data.price
+          };
+        })
+        .catch(error => {
+          console.error("Failed to fetch book:", error.response?.data || error.message);
+        });
+    },
+    updateBook() {
+      console.log("Update function called");
+      let updated = this.bookCreat;
+
+      if (!updated.id) {
+        console.error("No ID found for update");
+        return;
+      }
+      axios.put(`http://localhost:9596/update/${updated.id}`, updated)
+        .then(response => {
+          if (response.data === "success") {
+            alert("Book updated successfully");
+            this.showForm = false;
+            // Reset form
+            this.bookCreat = {
+              title: '',
+              author: '',
+              page: '',
+              language: '',
+              price: ''
+            };
+            this.showForm = false;
+          }
+        })
+
+    },
+    deleteBook(book){
+      axios.delete(`http://localhost:9596/delete/${book.id}`)
+       .then(response => {
+        console.log("delete successfully",response)
+         this.showForm = true;
+            // Reset form
+            this.bookCreat = {
+              title: '',
+              author: '',
+              page: '',
+              language: '',
+              price: ''
+            };
+       })
+    },
+    deleteSelectedItem(){
+       axios.delete(`http://localhost:9596/deleteAll`, {
+        data: this.selectedIds
+      })
+      .then(response => {
+        alert(response.data);
+        // remove deleted books from local list
+        this.books = this.books.filter(book => !this.selectedIds.includes(book.id));
+        this.selectedIds = [];
+      })
+      .catch(error => {
+        console.error("Error deleting books:", error);
+      });
+    
+    }
   }
 };
 </script>
