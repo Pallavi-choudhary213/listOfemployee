@@ -56,6 +56,7 @@
             <th> Selected item
               <button @click="deleteSelectedItem">Delete Selected Item</button>
             </th>
+            <th> Images</th>
           </tr>
         </thead>
         <tbody>
@@ -72,6 +73,9 @@
              <button @click="deleteBook(book)"> <i class="fa fa-trash"></i></button>
             </td>
             <td><input  :value="book.id" v-model="selectedIds" type="checkbox"/></td>
+            <td>  <input type="file" @change="onFileChange" />
+              <button @click="uploadImage">Upload</button>
+            </td>
           </tr>
         </tbody>
       </table>
@@ -95,7 +99,8 @@ export default {
       books: [],
       selectedIds:[],
       showForm: true,
-      selectedBook: null
+      selectedBook: null,
+      selectedFile: null
     };
   },
   methods: {
@@ -212,6 +217,36 @@ export default {
         console.error("Error deleting books:", error);
       });
     
+    },
+    onFileChange(event) {
+      this.selectedFile = event.target.files[0];
+    },
+
+    // Upload file to backend
+    async uploadImage() {
+      if (!this.selectedFile) {
+        alert("Please choose a file first.");
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("file", this.selectedFile);
+
+      try {
+        const response = await axios.post("http://localhost:9596/uploadImage", formData, {
+          headers: {
+            "Content-Type": "multipart/form-data"
+          }
+        });
+
+        if (response.data) {
+          // Optional reset
+          this.selectedFile = null;
+          alert("Image uploaded successfully!");
+        }
+      } catch (error) {
+        console.error("Upload failed:", error);
+      }
     }
   }
 };
