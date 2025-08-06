@@ -1,16 +1,11 @@
 <template>
   <v-app>
-    <DashBoard />
+    <router-view />
   </v-app>
 </template>
 
 <script>
-import DashBoard from './components/DashBoard.vue';
-
 export default {
-  components: {
-    DashBoard,
-
-  }
+  name: 'App'
 }
 </script>
