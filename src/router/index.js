@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import Login from '../components/LoginPage.vue';
 import MyDashBordpage from '../components/MyDashBordpage.vue';
+import SignupPage from '../components/SignupPage.vue';
 
 const routes = [
   {
@@ -17,7 +18,13 @@ const routes = [
     name: 'MyDashboard',
     component: MyDashBordpage,
     meta: { requiresAuth: true } // mark as protected route
-  }
+  },
+{
+  path: '/signupPage',
+  name: 'signupPage',
+  component: SignupPage,
+}
+
 ];
 
 const router = createRouter({
