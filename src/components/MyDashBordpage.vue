@@ -43,9 +43,9 @@
 
           <v-col cols="12" md="4">
             <v-card class="h-100 d-flex align-center justify-center">
-              <div class="text-center">
-                <v-icon size="60" color="primary">mdi-clipboard-list-outline</v-icon>
-                <p>No Pending Actions to Perform</p>
+              <div class="text-center" @click="addUser()">
+               Add User
+                
               </div>
             </v-card>
           </v-col>
@@ -104,9 +104,30 @@
   </v-app>
 </template>
 
-<script setup>
-const leaveEmployees = [
-  { name: 'Ankur Sharma', id: '1013' },
-  { name: 'Rahul Bawa', id: '2099' }
-];
+<script>
+
+
+export default {
+  data() {
+    return {
+      username: '',
+      email: '',
+      password: '',
+      message: null,
+      formValid: false,
+      rulesRequired:{
+				required: value => !!value || this.$t('fieldCannotBeEmpty')
+			},
+    };
+    
+  },
+  methods: {
+    addUser(){
+      this.$router.push('/RegistrationPage');
+    },
+  }
+}
+    
+
+
 </script>

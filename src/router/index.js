@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router';
 import Login from '../components/LoginPage.vue';
 import MyDashBordpage from '../components/MyDashBordpage.vue';
 import SignupPage from '../components/SignupPage.vue';
+import RegistrationPage from '../components/RegistrationPage.vue'
 
 const routes = [
   {
@@ -23,6 +24,11 @@ const routes = [
   path: '/signupPage',
   name: 'signupPage',
   component: SignupPage,
+},
+{
+  path: '/RegistrationPage',
+  name: 'RegistrationPage',
+  component: RegistrationPage,
 }
 
 ];

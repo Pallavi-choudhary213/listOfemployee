@@ -3,7 +3,7 @@
     <v-card class="pa-6" max-width="400" elevation="10">
       <v-card-title class="text-h5 mb-4 justify-center">Create Your Account</v-card-title>
 
-      <v-form @submit.prevent="signUp">
+      <v-form @submit.prevent="signUp" ref="addressForm" v-model="formValid">
         <v-text-field v-model="username" label="Username" prepend-inner-icon="mdi-account" required class="mb-3" />
 
         <v-text-field v-model="email" label="Email" prepend-inner-icon="mdi-email-outline" type="email" required
@@ -16,10 +16,6 @@
           Sign Up
         </v-btn>
       </v-form>
-
-      <v-alert v-if="message" type="success" class="mt-4">
-        {{ message }}
-      </v-alert>
     </v-card>
   </v-container>
 </template>
@@ -34,7 +30,12 @@ export default {
       email: '',
       password: '',
       message: null,
+      formValid: false,
+      rulesRequired:{
+				required: value => !!value || this.$t('fieldCannotBeEmpty')
+			},
     };
+    
   },
   methods: {
     signUp() {
