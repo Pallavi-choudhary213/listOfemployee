@@ -38,7 +38,9 @@
 
         <!-- File Upload -->
         <!-- <v-file-input label="Upload Image" accept="image/*" @change="onFileChange" prepend-icon="mdi-file" required /> -->
-        <v-file-input label="Upload Image" v-model="imageUpload" accept="image/*" />
+        <!-- <v-file-input label="Upload Image" v-model="imageUpload" accept="image/*" /> -->
+        <v-file-input v-model="imageUpload" label="Upload Employee Image" accept="image/*"
+          prepend-icon="mdi-image"></v-file-input>
 
         <!-- Submit Button -->
         <v-btn type="submit" color="primary" block>Registration</v-btn>
@@ -58,7 +60,6 @@ export default {
         firstName: "",
         lastName: "",
         email: "",
-        password: "",
         age: "",
         phoneNumber: "",
         address: "",
@@ -69,26 +70,49 @@ export default {
     };
   },
   methods: {
-   
-   async registration() {
-  if (this.formValid) {
-    let formData = new FormData();
-    formData.append("employee", new Blob([JSON.stringify(this.form)], { type: "application/json" }));
-    formData.append("file", this.imageUpload); // 👈 actual file object
 
-    try {
-      const response = await axios.post("http://localhost:9596/api/emp/create", formData, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      });
-      console.log("Saved:", response.data);
-    } catch (error) {
-      console.error("Error:", error);
+    //    async registration() {
+    //   if (this.formValid) {
+    //     let formData = new FormData();
+    //     formData.append("employee", new Blob([JSON.stringify(this.form)], { type: "application/json" }));
+    //     formData.append("file", this.imageUpload); // 👈 actual file object
+
+    //     try {
+    //       const response = await axios.post("http://localhost:9596/api/emp/create", formData, {
+    //         headers: {
+    //           "Content-Type": "multipart/form-data",
+    //         },
+    //       });
+    //       console.log("Saved:", response.data);
+    //     } catch (error) {
+    //       console.error("Error:", error);
+    //     }
+    //   }
+    // }
+
+    async registration() {
+      try {
+        // Step 1: Create employee
+        const empRes = await axios.post("http://localhost:9596/api/emp/employees", this.form);
+        const empId = empRes.data.id;
+        console.log("id...............", empRes.data.id)
+        // Step 2: Upload image
+        if (this.imageUpload) {
+          const formData = new FormData();
+          formData.append("imageUpload", this.imageUpload); // must match @RequestParam("imageUpload")
+
+          await axios.post(`http://localhost:9596/api/emp/employees/${empId}/uploadImage`, formData, {
+            headers: { "Content-Type": "multipart/form-data" },
+          });
+        }
+
+        alert("Employee registered successfully!");
+      } catch (error) {
+        console.error("Error:", error);
+      }
     }
-  }
-}
 
-  },
+  }
+
 };
 </script>
