@@ -3,6 +3,7 @@ import Login from '../components/LoginPage.vue';
 import MyDashBordpage from '../components/MyDashBordpage.vue';
 import SignupPage from '../components/SignupPage.vue';
 import RegistrationPage from '../components/RegistrationPage.vue'
+import EmployeeList from '../components/EmployeeList.vue';
 
 const routes = [
   {
@@ -29,7 +30,12 @@ const routes = [
   path: '/RegistrationPage',
   name: 'RegistrationPage',
   component: RegistrationPage,
-}
+},
+// {
+//   path: '/EmployeeList',
+//   name: 'EmployeeList',
+//   component: EmployeeList,
+// }
 
 ];
 

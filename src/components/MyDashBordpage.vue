@@ -48,6 +48,14 @@
                 
               </div>
             </v-card>
+            </v-col>
+             <v-col cols="12" md="4">
+            <v-card class="h-100 d-flex align-center justify-center">
+              <div class="text-center" @click="listUser()">
+               List of all Employee
+                
+              </div>
+            </v-card>
           </v-col>
 
           <v-col cols="12" md="4">
@@ -80,7 +88,7 @@
           </v-col>
         </v-row>
 
-        <v-row>
+        <!-- <v-row>
           <v-col cols="12" md="4">
             <v-card>
               <v-card-title>
@@ -98,7 +106,7 @@
               </v-card-text>
             </v-card>
           </v-col>
-        </v-row>
+        </v-row> -->
       </v-container>
     </v-main>
   </v-app>
@@ -125,6 +133,9 @@ export default {
     addUser(){
       this.$router.push('/RegistrationPage');
     },
+    listUser(){
+      this.$router.push('/EmployeeList');
+    }
   }
 }
     

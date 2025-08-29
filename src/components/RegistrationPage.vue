@@ -42,6 +42,13 @@
         <v-file-input v-model="imageUpload" label="Upload Employee Image" accept="image/*"
           prepend-icon="mdi-image"></v-file-input>
 
+        <!-- Date Picker -->
+        <v-text-field v-model="form.dateOfJoining" label="Select Date" type="date" outlined class="mb-4"></v-text-field>
+
+        <!-- Time Picker -->
+        <v-text-field v-model="form.puchInTiming" label="Select Time" type="time" outlined class="mb-4"></v-text-field>
+
+
         <!-- Submit Button -->
         <v-btn type="submit" color="primary" block>Registration</v-btn>
       </v-form>
@@ -65,6 +72,8 @@ export default {
         address: "",
         salary: "",
         pfNumber: "",
+        puchInTiming:"",
+        dateOfJoining:""
       },
       imageUpload: null,
     };
