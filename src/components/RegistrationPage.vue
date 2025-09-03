@@ -1,63 +1,143 @@
 <template>
-  <v-container>
-    <v-card class="pa-6" max-width="500" elevation="10">
-      <v-card-title class="text-h5">Registration Page</v-card-title>
+  <v-container class="d-flex justify-center align-center" fluid>
+    <v-card class="pa-6 rounded-xl shadow-lg" max-width="600" elevation="8">
+      <!-- Title -->
+      <v-card-title class="text-h5 font-weight-bold text-center mb-4">
+        📝 Employee Registration
+      </v-card-title>
 
+      <!-- Form -->
       <v-form @submit.prevent="registration" ref="addressForm" v-model="formValid">
-        <!-- First Name -->
-        <v-text-field v-model="form.firstName" label="First Name" prepend-inner-icon="mdi-account" type="text" required
-          class="mb-3" />
+        <v-row dense>
+          <!-- First & Last Name -->
+          <v-col cols="12" sm="6">
+            <v-text-field
+              v-model="form.firstName"
+              label="First Name"
+              prepend-inner-icon="mdi-account"
+              required
+            />
+          </v-col>
+          <v-col cols="12" sm="6">
+            <v-text-field
+              v-model="form.lastName"
+              label="Last Name"
+              prepend-inner-icon="mdi-account"
+              required
+            />
+          </v-col>
 
-        <!-- Last Name -->
-        <v-text-field v-model="form.lastName" label="Last Name" prepend-inner-icon="mdi-account" type="text" required
-          class="mb-3" />
+          <!-- Email -->
+          <v-col cols="12">
+            <v-text-field
+              v-model="form.email"
+              label="Email"
+              prepend-inner-icon="mdi-email-outline"
+              type="email"
+              required
+            />
+          </v-col>
 
-        <!-- Email -->
-        <v-text-field v-model="form.email" label="Email" prepend-inner-icon="mdi-email-outline" type="email" required
-          class="mb-3" />
+          <!-- Age & Phone -->
+          <v-col cols="12" sm="6">
+            <v-text-field
+              v-model="form.age"
+              label="Age"
+              prepend-inner-icon="mdi-cake"
+              type="number"
+              required
+            />
+          </v-col>
+          <v-col cols="12" sm="6">
+            <v-text-field
+              v-model="form.phoneNumber"
+              label="Phone Number"
+              prepend-inner-icon="mdi-phone"
+              type="tel"
+              required
+            />
+          </v-col>
 
-        <!-- Age -->
-        <v-text-field v-model="form.age" label="Age" prepend-inner-icon="mdi-cake" type="number" required
-          class="mb-3" />
+          <!-- Address -->
+          <v-col cols="12">
+            <v-text-field
+              v-model="form.address"
+              label="Address"
+              prepend-inner-icon="mdi-home"
+              required
+            />
+          </v-col>
 
-        <!-- Phone Number -->
-        <v-text-field v-model="form.phoneNumber" label="Phone Number" prepend-inner-icon="mdi-phone" type="tel" required
-          class="mb-3" />
+          <!-- Salary & PF Number -->
+          <v-col cols="12" sm="6">
+            <v-text-field
+              v-model="form.salary"
+              label="Salary"
+              prepend-inner-icon="mdi-currency-inr"
+              type="number"
+              required
+            />
+          </v-col>
+          <v-col cols="12" sm="6">
+            <v-text-field
+              v-model="form.pfNumber"
+              label="PF Number"
+              prepend-inner-icon="mdi-identifier"
+              required
+            />
+          </v-col>
 
-        <!-- Address -->
-        <v-text-field v-model="form.address" label="Address" prepend-inner-icon="mdi-home" type="text" required
-          class="mb-3" />
+          <!-- Date & Time -->
+          <v-col cols="12" sm="6">
+            <v-text-field
+              v-model="form.dateOfJoining"
+              label="Date of Joining"
+              type="date"
+              prepend-inner-icon="mdi-calendar"
+              outlined
+            />
+          </v-col>
+          <v-col cols="12" sm="6">
+            <v-text-field
+              v-model="form.puchInTiming"
+              label="Punch-in Time"
+              type="time"
+              prepend-inner-icon="mdi-clock"
+              outlined
+            />
+          </v-col>
 
-        <!-- Salary -->
-        <v-text-field v-model="form.salary" label="Salary" prepend-inner-icon="mdi-currency-inr" type="number" required
-          class="mb-3" />
-
-        <!-- PF Number -->
-        <v-text-field v-model="form.pfNumber" label="PF Number" prepend-inner-icon="mdi-identifier" type="text" required
-          class="mb-3" />
-
-        <!-- File Upload -->
-        <!-- <v-file-input label="Upload Image" accept="image/*" @change="onFileChange" prepend-icon="mdi-file" required /> -->
-        <!-- <v-file-input label="Upload Image" v-model="imageUpload" accept="image/*" /> -->
-        <v-file-input v-model="imageUpload" label="Upload Employee Image" accept="image/*"
-          prepend-icon="mdi-image"></v-file-input>
-
-        <!-- Date Picker -->
-        <v-text-field v-model="form.dateOfJoining" label="Select Date" type="date" outlined class="mb-4"></v-text-field>
-
-        <!-- Time Picker -->
-        <v-text-field v-model="form.puchInTiming" label="Select Time" type="time" outlined class="mb-4"></v-text-field>
-
+          <!-- File Upload -->
+          <v-col cols="12">
+            <v-file-input
+              v-model="imageUpload"
+              label="Upload Employee Image"
+              accept="image/*"
+              prepend-icon="mdi-image"
+              outlined
+              show-size
+            />
+          </v-col>
+        </v-row>
 
         <!-- Submit Button -->
-        <v-btn type="submit" color="primary" block>Registration</v-btn>
+        <v-btn
+          type="submit"
+          color="primary"
+          block
+          class="mt-4 py-3 text-subtitle-1"
+          elevation="3"
+        >
+          Register Employee
+        </v-btn>
       </v-form>
     </v-card>
   </v-container>
 </template>
 
 <script>
-import axios from 'axios';
+import axios from "axios";
+
 export default {
   name: "RegistrationPage",
   data() {
@@ -72,56 +152,39 @@ export default {
         address: "",
         salary: "",
         pfNumber: "",
-        puchInTiming:"",
-        dateOfJoining:""
+        puchInTiming: "",
+        dateOfJoining: "",
       },
       imageUpload: null,
     };
   },
   methods: {
-
-    //    async registration() {
-    //   if (this.formValid) {
-    //     let formData = new FormData();
-    //     formData.append("employee", new Blob([JSON.stringify(this.form)], { type: "application/json" }));
-    //     formData.append("file", this.imageUpload); // 👈 actual file object
-
-    //     try {
-    //       const response = await axios.post("http://localhost:9596/api/emp/create", formData, {
-    //         headers: {
-    //           "Content-Type": "multipart/form-data",
-    //         },
-    //       });
-    //       console.log("Saved:", response.data);
-    //     } catch (error) {
-    //       console.error("Error:", error);
-    //     }
-    //   }
-    // }
-
     async registration() {
       try {
         // Step 1: Create employee
-        const empRes = await axios.post("http://localhost:9596/api/emp/employees", this.form);
+        const empRes = await axios.post(
+          "http://localhost:9596/api/emp/employees",
+          this.form
+        );
         const empId = empRes.data.id;
-        console.log("id...............", empRes.data.id)
-        // Step 2: Upload image
+
+        // Step 2: Upload image if available
         if (this.imageUpload) {
           const formData = new FormData();
-          formData.append("imageUpload", this.imageUpload); // must match @RequestParam("imageUpload")
+          formData.append("imageUpload", this.imageUpload);
 
-          await axios.post(`http://localhost:9596/api/emp/employees/${empId}/uploadImage`, formData, {
-            headers: { "Content-Type": "multipart/form-data" },
-          });
+          await axios.post(
+            `http://localhost:9596/api/emp/employees/${empId}/uploadImage`,
+            formData,
+            { headers: { "Content-Type": "multipart/form-data" } }
+          );
         }
 
-        alert("Employee registered successfully!");
+        alert("✅ Employee registered successfully!");
       } catch (error) {
-        console.error("Error:", error);
+        console.error("❌ Error:", error);
       }
-    }
-
-  }
-
+    },
+  },
 };
 </script>

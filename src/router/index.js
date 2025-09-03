@@ -31,11 +31,11 @@ const routes = [
   name: 'RegistrationPage',
   component: RegistrationPage,
 },
-// {
-//   path: '/EmployeeList',
-//   name: 'EmployeeList',
-//   component: EmployeeList,
-// }
+{
+  path: '/EmployeeList',
+  name: 'EmployeeList',
+  component: EmployeeList,
+}
 
 ];
 
